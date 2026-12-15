@@ -1,0 +1,15 @@
+required:
+  feature:
+    redact: "slog attribute redaction of sensitive keys (ported from ssac pkg/redact)"
+    auth: "password hashing, JWT issue/verify, refresh tokens, auth cookies (ported from ssac pkg/auth)"
+    authz: "Host rule authorization check"
+    crypto: "symmetric encryption and TOTP one-time passwords (ported from ssac pkg/crypto)"
+    mfa: "TOTP enrollment and check with a user-bound encrypted secret, and backup codes (from nisabit internal/mfa)"
+    rules: "repository-wide rule tests for injected storage contracts"
+  type:
+    model: "domain struct (Claim, Ground, Rule, Node, Graph)"
+    engine: "core evaluation logic"
+    util: "shared utility"
+    rule: "individual judgment rule function"
+    interface: "Go interface definition"
+    adapter: "HTTP middleware adapter (net/http)"
