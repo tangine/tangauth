@@ -26,4 +26,7 @@ func TestClaimsToMap(t *testing.T) {
 	if _, err := claimsToMap("just a string"); err == nil {
 		t.Fatal("expected error for non-object claims")
 	}
+	if _, err := claimsToMap(json.RawMessage("null")); err == nil {
+		t.Fatal("expected error for null claims")
+	}
 }

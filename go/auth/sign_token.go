@@ -6,7 +6,6 @@ import (
 	"crypto/rand"
 	"encoding/hex"
 	"fmt"
-	"strconv"
 	"time"
 
 	"github.com/golang-jwt/jwt/v5"
@@ -37,31 +36,15 @@ func signToken(cfg Config, ttl time.Duration, ttlName string, claims any) (strin
 	if err != nil {
 		return "", time.Time{}, fmt.Errorf("auth: marshal claims: %w", err)
 	}
-	exp := time.Now().Add(ttl)
+	exp, err := tokenExpiry(time.Now(), ttl, cfg.SessionTTL, m)
+	if err != nil {
+		return "", time.Time{}, err
+	}
 	if cfg.Issuer != "" {
 		m["iss"] = cfg.Issuer
 	}
 	if cfg.Audience != "" {
 		m["aud"] = cfg.Audience
-	}
-	if cfg.SessionTTL > 0 {
-		limit := time.Now().Add(cfg.SessionTTL)
-		if prior, ok := m["session_until"]; ok {
-			sec, err := strconv.ParseInt(fmt.Sprint(prior), 10, 64)
-			if err != nil {
-				return "", time.Time{}, fmt.Errorf("auth: invalid session deadline")
-			}
-			if prev := time.Unix(sec, 0); prev.Before(limit) {
-				limit = prev
-			}
-		}
-		if limit.Unix() <= time.Now().Unix() {
-			return "", time.Time{}, fmt.Errorf("auth: session expired")
-		}
-		if exp.After(limit) {
-			exp = limit
-		}
-		m["session_until"] = limit.Unix()
 	}
 	m["exp"] = exp.Unix()
 	jti := make([]byte, 16)

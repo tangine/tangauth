@@ -4,6 +4,7 @@ package auth
 
 import (
 	"encoding/json"
+	"fmt"
 
 	"github.com/golang-jwt/jwt/v5"
 )
@@ -23,6 +24,9 @@ func claimsToMap(in any) (jwt.MapClaims, error) {
 	out := jwt.MapClaims{}
 	if err := decodeJSONNumber(raw, &out); err != nil {
 		return nil, err
+	}
+	if out == nil {
+		return nil, fmt.Errorf("expected claims object, got null")
 	}
 	return out, nil
 }

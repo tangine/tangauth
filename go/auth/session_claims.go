@@ -4,19 +4,23 @@ package auth
 
 import (
 	"fmt"
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
 	"time"
+
+	"github.com/toulminhq/toulmin/go/pkg/toulmin"
 )
 
 func sessionClaims(ctx toulmin.Context, b toulmin.Backing, cfg Config, claims any) (any, error) {
-	raw, provided := b.Get(ctx, "session-start")
-	if !provided {
+	if b.Find("in:session-start") == nil {
 		return claims, nil
+	}
+	raw, err := toulmin.Arg[string](ctx, b, "session-start")
+	if err != nil {
+		return nil, err
 	}
 	if cfg.SessionTTL <= 0 {
 		return nil, fmt.Errorf("auth: session TTL not configured")
 	}
-	started, err := time.Parse(time.RFC3339Nano, fmt.Sprint(raw))
+	started, err := time.Parse(time.RFC3339Nano, raw)
 	if err != nil {
 		return nil, fmt.Errorf("auth: invalid session start: %w", err)
 	}
