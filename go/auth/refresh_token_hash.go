@@ -1,5 +1,5 @@
 //ff:func feature=auth type=util control=sequence
-//ff:what refreshTokenHash — refresh token 의 sha256 hex 다이제스트 (HashRefreshToken·RefreshToken·RefreshRotate 공용)
+//ff:what refreshTokenHash — refresh token 의 sha256 hex 다이제스트 (RefreshToken·RefreshRotate 공용)
 package auth
 
 import (
