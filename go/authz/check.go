@@ -22,12 +22,12 @@ func Check(ctx toulmin.Context, backing toulmin.Backing) (float64, any) {
 			facts.Set("input-error", err)
 		}
 	}
-	results, err := authzGraph.Evaluate(facts, toulmin.EvalOption{Trace: true})
+	verdict, _, trace, err := authzGraph.EvaluateTrace(facts)
 	if err != nil {
 		return -1, err
 	}
-	if results[0].Verdict > 0 {
-		return -1, denialReason(results[0].Trace)
+	if verdict > 0 {
+		return -1, denialReason(trace)
 	}
 	return 1, nil
 }
