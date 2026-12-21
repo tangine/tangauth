@@ -9,7 +9,7 @@ import (
 	"encoding/hex"
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestDecrypt(t *testing.T) {
@@ -19,11 +19,11 @@ func TestDecrypt(t *testing.T) {
 	gcm, _ := cipher.NewGCM(block)
 	nonce := make([]byte, gcm.NonceSize())
 	good := base64.StdEncoding.EncodeToString(gcm.Seal(nonce, nonce, []byte("secret"), nil))
-	ctx := toulmin.NewContext()
-	err := Decrypt(ctx, toulmin.Backing{
-		toulmin.InSpec{Name: "ciphertext", Value: good},
-		toulmin.InSpec{Name: "key", Value: key},
-		toulmin.OutSpec{Name: "plaintext", Path: []string{"p"}},
+	ctx := tangine.NewContext()
+	err := Decrypt(ctx, tangine.Backing{
+		tangine.InSpec{Name: "ciphertext", Value: good},
+		tangine.InSpec{Name: "key", Value: key},
+		tangine.OutSpec{Name: "plaintext", Path: []string{"p"}},
 	})
 	if p, _ := ctx.Get("p"); err != nil || p != "secret" {
 		t.Fatalf("decrypt: %v %v", err, p)
@@ -40,12 +40,12 @@ func TestDecrypt(t *testing.T) {
 		{tampered, key},
 	}
 	for i, c := range cases {
-		var s toulmin.Backing
+		var s tangine.Backing
 		if c[0] != nil {
-			s = append(s, toulmin.InSpec{Name: "ciphertext", Value: c[0]})
+			s = append(s, tangine.InSpec{Name: "ciphertext", Value: c[0]})
 		}
 		if c[1] != nil {
-			s = append(s, toulmin.InSpec{Name: "key", Value: c[1]})
+			s = append(s, tangine.InSpec{Name: "key", Value: c[1]})
 		}
 		if err := Decrypt(ctx, s); err == nil {
 			t.Fatalf("case %d: want error", i)

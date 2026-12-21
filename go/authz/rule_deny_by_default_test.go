@@ -5,12 +5,12 @@ package authz
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // TestDenyByDefault covers denyByDefault's single branch.
 func TestDenyByDefault(t *testing.T) {
-	if got, ev := denyByDefault(toulmin.NewContext(), nil); got != 1 || ev != nil {
+	if got, ev := denyByDefault(tangine.NewContext(), nil); got != 1 || ev != nil {
 		t.Errorf("denyByDefault = (%v, %v), want (1, nil)", got, ev)
 	}
 }

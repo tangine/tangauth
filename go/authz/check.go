@@ -5,13 +5,13 @@ package authz
 import (
 	"os"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // Check applies the registered rule to the original context and backing.
 // @error 403 — missing rule, malformed input or denied request
-func Check(ctx toulmin.Context, backing toulmin.Backing) (float64, any) {
-	facts := toulmin.NewContext()
+func Check(ctx tangine.Context, backing tangine.Backing) (float64, any) {
+	facts := tangine.NewContext()
 	disabled := os.Getenv("DISABLE_AUTHZ") == "1"
 	facts.Set("disabled", disabled)
 	if !disabled {

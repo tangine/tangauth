@@ -2,6 +2,6 @@
 //ff:what in — 시험 도우미: 값 입력 InSpec
 package mfa
 
-import "github.com/toulminhq/toulmin/go/pkg/toulmin"
+import "github.com/tangine/tangine/go/pkg/tangine"
 
-func in(name string, v any) toulmin.InSpec { return toulmin.InSpec{Name: name, Value: v} }
+func in(name string, v any) tangine.InSpec { return tangine.InSpec{Name: name, Value: v} }

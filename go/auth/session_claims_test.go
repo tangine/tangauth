@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestSessionClaims(t *testing.T) {
@@ -16,10 +16,10 @@ func TestSessionClaims(t *testing.T) {
 	cfg := currentConfig()
 	cfg.Issuer, cfg.Audience, cfg.SessionTTL = "issuer", "audience", 24*time.Hour
 	Configure(cfg)
-	ctx := toulmin.NewContext()
-	input := toulmin.Backing{
-		toulmin.InSpec{Name: "session-start", Path: []string{"start"}},
-		toulmin.OutSpec{Name: "refresh-token", Path: []string{"original"}},
+	ctx := tangine.NewContext()
+	input := tangine.Backing{
+		tangine.InSpec{Name: "session-start", Path: []string{"start"}},
+		tangine.OutSpec{Name: "refresh-token", Path: []string{"original"}},
 	}
 	if err := RefreshToken(ctx, input); err == nil {
 		t.Fatal("missing session start reset the deadline")
@@ -33,10 +33,10 @@ func TestSessionClaims(t *testing.T) {
 	if err := RefreshToken(ctx, input); err != nil {
 		t.Fatal(err)
 	}
-	err := RefreshRotate(ctx, toulmin.Backing{
-		toulmin.InSpec{Name: "refresh-token", Path: []string{"original"}},
-		toulmin.OutSpec{Name: "refresh-token", Path: []string{"refresh"}},
-		toulmin.OutSpec{Name: "access-token", Path: []string{"access"}},
+	err := RefreshRotate(ctx, tangine.Backing{
+		tangine.InSpec{Name: "refresh-token", Path: []string{"original"}},
+		tangine.OutSpec{Name: "refresh-token", Path: []string{"refresh"}},
+		tangine.OutSpec{Name: "access-token", Path: []string{"access"}},
 	})
 	if err != nil {
 		t.Fatal(err)

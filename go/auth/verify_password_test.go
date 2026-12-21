@@ -6,15 +6,15 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 	"golang.org/x/crypto/bcrypt"
 )
 
 func TestVerifyPassword(t *testing.T) {
-	ctx := toulmin.NewContext()
+	ctx := tangine.NewContext()
 	hash, _ := bcrypt.GenerateFromPassword([]byte("s3cret"), bcrypt.MinCost)
-	backing := func(h, p any) toulmin.Backing {
-		return toulmin.Backing{toulmin.InSpec{Name: "password-hash", Value: h}, toulmin.InSpec{Name: "password", Value: p}}
+	backing := func(h, p any) tangine.Backing {
+		return tangine.Backing{tangine.InSpec{Name: "password-hash", Value: h}, tangine.InSpec{Name: "password", Value: p}}
 	}
 	if v, ev := VerifyPassword(ctx, backing(string(hash), "s3cret")); v != 1 || ev != nil {
 		t.Fatalf("match: %v, %v", v, ev)
@@ -28,7 +28,7 @@ func TestVerifyPassword(t *testing.T) {
 	if v, ev := VerifyPassword(ctx, backing("short", "x")); v != -1 || !errors.Is(ev.(error), bcrypt.ErrHashTooShort) {
 		t.Fatalf("bad hash: %v, %v", v, ev)
 	}
-	if v, ev := VerifyPassword(ctx, toulmin.Backing{toulmin.InSpec{Name: "password", Value: "x"}}); v != -1 || ev != ErrNoPasswordHash {
+	if v, ev := VerifyPassword(ctx, tangine.Backing{tangine.InSpec{Name: "password", Value: "x"}}); v != -1 || ev != ErrNoPasswordHash {
 		t.Fatalf("missing hash: %v, %v", v, ev)
 	}
 	if v, ev := VerifyPassword(ctx, backing("", "dummy")); v != -1 || ev != ErrNoPasswordHash {
@@ -37,7 +37,7 @@ func TestVerifyPassword(t *testing.T) {
 	if v, ev := VerifyPassword(ctx, backing(42, "x")); v != -1 || ev == nil || ev == ErrNoPasswordHash {
 		t.Fatalf("mistyped hash: %v, %v", v, ev)
 	}
-	if v, ev := VerifyPassword(ctx, toulmin.Backing{toulmin.InSpec{Name: "password-hash", Value: string(hash)}}); v != -1 || ev == nil {
+	if v, ev := VerifyPassword(ctx, tangine.Backing{tangine.InSpec{Name: "password-hash", Value: string(hash)}}); v != -1 || ev == nil {
 		t.Fatalf("missing password: %v, %v", v, ev)
 	}
 }

@@ -7,34 +7,34 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestEncrypt(t *testing.T) {
 	const key = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
-	ctx := toulmin.NewContext()
-	err := Encrypt(ctx, toulmin.Backing{
-		toulmin.InSpec{Name: "plaintext", Value: "hello"},
-		toulmin.InSpec{Name: "key", Value: key},
-		toulmin.OutSpec{Name: "ciphertext", Path: []string{"c"}},
+	ctx := tangine.NewContext()
+	err := Encrypt(ctx, tangine.Backing{
+		tangine.InSpec{Name: "plaintext", Value: "hello"},
+		tangine.InSpec{Name: "key", Value: key},
+		tangine.OutSpec{Name: "ciphertext", Path: []string{"c"}},
 	})
 	c, _ := ctx.Get("c")
 	if err != nil || c == "" {
 		t.Fatalf("encrypt: %v %v", err, c)
 	}
-	err = Decrypt(ctx, toulmin.Backing{
-		toulmin.InSpec{Name: "ciphertext", Path: []string{"c"}},
-		toulmin.InSpec{Name: "key", Value: key},
-		toulmin.OutSpec{Name: "plaintext", Path: []string{"p"}},
+	err = Decrypt(ctx, tangine.Backing{
+		tangine.InSpec{Name: "ciphertext", Path: []string{"c"}},
+		tangine.InSpec{Name: "key", Value: key},
+		tangine.OutSpec{Name: "plaintext", Path: []string{"p"}},
 	})
 	if p, _ := ctx.Get("p"); err != nil || p != "hello" {
 		t.Fatalf("round trip: %v %v", err, p)
 	}
-	bad := []toulmin.Backing{
+	bad := []tangine.Backing{
 		{},
-		{toulmin.InSpec{Name: "plaintext", Value: "x"}},
-		{toulmin.InSpec{Name: "plaintext", Value: "x"}, toulmin.InSpec{Name: "key", Value: "zz"}},
-		{toulmin.InSpec{Name: "plaintext", Value: "x"}, toulmin.InSpec{Name: "key", Value: "0011"}},
+		{tangine.InSpec{Name: "plaintext", Value: "x"}},
+		{tangine.InSpec{Name: "plaintext", Value: "x"}, tangine.InSpec{Name: "key", Value: "zz"}},
+		{tangine.InSpec{Name: "plaintext", Value: "x"}, tangine.InSpec{Name: "key", Value: "0011"}},
 	}
 	for i, s := range bad {
 		if err := Encrypt(ctx, s); err == nil {
@@ -43,7 +43,7 @@ func TestEncrypt(t *testing.T) {
 	}
 	saved := rand.Reader
 	rand.Reader = strings.NewReader("")
-	err = Encrypt(ctx, toulmin.Backing{toulmin.InSpec{Name: "plaintext", Value: "x"}, toulmin.InSpec{Name: "key", Value: key}})
+	err = Encrypt(ctx, tangine.Backing{tangine.InSpec{Name: "plaintext", Value: "x"}, tangine.InSpec{Name: "key", Value: key}})
 	rand.Reader = saved
 	if err == nil {
 		t.Fatal("nonce read failure: want error")

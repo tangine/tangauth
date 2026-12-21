@@ -5,24 +5,24 @@ package auth
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestIssueTokenLargeID(t *testing.T) {
 	useJWTConfig(t)
 	const id = int64(9007199254740993) // 2^53 + 1: float64 would round it to ...992
-	ctx := toulmin.NewContext()
+	ctx := tangine.NewContext()
 	ctx.Set("user", map[string]any{"user_id": id, "nested": map[string]any{"ids": []any{id}}})
-	if err := IssueToken(ctx, toulmin.Backing{
-		toulmin.InSpec{Name: "claims", Path: []string{"user"}},
-		toulmin.OutSpec{Name: "access-token", Path: []string{"tok"}},
+	if err := IssueToken(ctx, tangine.Backing{
+		tangine.InSpec{Name: "claims", Path: []string{"user"}},
+		tangine.OutSpec{Name: "access-token", Path: []string{"tok"}},
 	}); err != nil {
 		t.Fatal(err)
 	}
 	tok, _ := ctx.Get("tok")
-	if err := VerifyToken(ctx, toulmin.Backing{
-		toulmin.InSpec{Name: "token", Value: tok},
-		toulmin.OutSpec{Name: "claims", Path: []string{"claims"}},
+	if err := VerifyToken(ctx, tangine.Backing{
+		tangine.InSpec{Name: "token", Value: tok},
+		tangine.OutSpec{Name: "claims", Path: []string{"claims"}},
 	}); err != nil {
 		t.Fatal(err)
 	}

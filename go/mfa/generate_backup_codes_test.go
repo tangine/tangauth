@@ -7,7 +7,7 @@ import (
 	"crypto/rand"
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestGenerateBackupCodesSkipsDuplicates(t *testing.T) {
@@ -19,7 +19,7 @@ func TestGenerateBackupCodesSkipsDuplicates(t *testing.T) {
 	saved := rand.Reader
 	rand.Reader = bytes.NewReader(stream)
 	defer func() { rand.Reader = saved }()
-	ctx := toulmin.NewContext()
+	ctx := tangine.NewContext()
 	if err := GenerateBackupCodes(ctx, keyBacking(in("user-id", int64(1)), out("codes"))); err != nil {
 		t.Fatal(err)
 	}

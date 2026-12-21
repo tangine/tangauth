@@ -6,14 +6,14 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 	"golang.org/x/crypto/bcrypt"
 )
 
 func TestHashPassword(t *testing.T) {
-	ctx := toulmin.NewContext()
-	out := toulmin.OutSpec{Name: "hashed-password", Path: []string{"h"}}
-	if err := HashPassword(ctx, toulmin.Backing{toulmin.InSpec{Name: "password", Value: "s3cret"}, out}); err != nil {
+	ctx := tangine.NewContext()
+	out := tangine.OutSpec{Name: "hashed-password", Path: []string{"h"}}
+	if err := HashPassword(ctx, tangine.Backing{tangine.InSpec{Name: "password", Value: "s3cret"}, out}); err != nil {
 		t.Fatalf("HashPassword: %v", err)
 	}
 	h, _ := ctx.Get("h")
@@ -21,15 +21,15 @@ func TestHashPassword(t *testing.T) {
 	if bcrypt.CompareHashAndPassword([]byte(hash), []byte("s3cret")) != nil {
 		t.Fatalf("output %q is not a bcrypt hash of the password", hash)
 	}
-	if err := HashPassword(ctx, toulmin.Backing{out}); err == nil {
+	if err := HashPassword(ctx, tangine.Backing{out}); err == nil {
 		t.Fatal("expected missing-input error")
 	}
-	long := toulmin.InSpec{Name: "password", Value: strings.Repeat("x", 73)}
-	if err := HashPassword(ctx, toulmin.Backing{long, out}); err == nil {
+	long := tangine.InSpec{Name: "password", Value: strings.Repeat("x", 73)}
+	if err := HashPassword(ctx, tangine.Backing{long, out}); err == nil {
 		t.Fatal("expected bcrypt error for a password over 72 bytes")
 	}
-	badOut := toulmin.OutSpec{Name: "hashed-password"}
-	if err := HashPassword(ctx, toulmin.Backing{toulmin.InSpec{Name: "password", Value: "p"}, badOut}); err == nil {
+	badOut := tangine.OutSpec{Name: "hashed-password"}
+	if err := HashPassword(ctx, tangine.Backing{tangine.InSpec{Name: "password", Value: "p"}, badOut}); err == nil {
 		t.Fatal("expected output error")
 	}
 }

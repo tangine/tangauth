@@ -10,7 +10,7 @@ import (
 	"encoding/hex"
 	"io"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // @func encrypt
@@ -20,12 +20,12 @@ import (
 // ciphertext = base64(nonce || sealed). The GCM nonce is drawn from
 // crypto/rand on every call. It fails on a bad hex key, a key that is not an
 // AES key size, or a nonce read failure.
-func Encrypt(ctx toulmin.Context, backing toulmin.Backing) error {
-	plaintext, err := toulmin.Arg[string](ctx, backing, "plaintext")
+func Encrypt(ctx tangine.Context, backing tangine.Backing) error {
+	plaintext, err := tangine.Arg[string](ctx, backing, "plaintext")
 	if err != nil {
 		return err
 	}
-	key, err := toulmin.Arg[string](ctx, backing, "key")
+	key, err := tangine.Arg[string](ctx, backing, "key")
 	if err != nil {
 		return err
 	}

@@ -5,12 +5,12 @@ package crypto
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestHashToken(t *testing.T) {
-	ctx := toulmin.NewContext()
-	backing := toulmin.Backing{toulmin.InSpec{Name: "token", Value: "abc"}, toulmin.OutSpec{Name: "hash", Path: []string{"h"}}}
+	ctx := tangine.NewContext()
+	backing := tangine.Backing{tangine.InSpec{Name: "token", Value: "abc"}, tangine.OutSpec{Name: "hash", Path: []string{"h"}}}
 	if err := HashToken(ctx, backing); err != nil {
 		t.Fatal(err)
 	}
@@ -18,7 +18,7 @@ func TestHashToken(t *testing.T) {
 	if v, _ := ctx.Get("h"); v != want {
 		t.Fatalf("got %v", v)
 	}
-	if err := HashToken(ctx, toulmin.Backing{}); err == nil {
+	if err := HashToken(ctx, tangine.Backing{}); err == nil {
 		t.Fatal("expected missing token error")
 	}
 }

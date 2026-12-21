@@ -1,4 +1,4 @@
-module github.com/toulminhq/tangoauth/go
+module github.com/tangine/tangauth/go
 
 go 1.27.5
 
@@ -6,7 +6,7 @@ require (
 	github.com/gin-gonic/gin v1.12.0
 	github.com/golang-jwt/jwt/v5 v5.4.0
 	github.com/pquerna/otp v1.5.0
-	github.com/toulminhq/toulmin/go v0.0.0
+	github.com/tangine/tangine/go v1.0.1-0.20261221173640-b81eca9f2422
 	golang.org/x/crypto v0.60.0
 )
 
@@ -43,4 +43,4 @@ require (
 	google.golang.org/protobuf v1.36.12 // indirect
 )
 
-replace github.com/toulminhq/toulmin/go => ../../toulmin/go
+replace github.com/tangine/tangine/go => ../../tangine/go

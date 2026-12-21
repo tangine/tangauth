@@ -7,7 +7,7 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // NewOpaqueToken is a do: it writes an opaque one-time token — 32 random
@@ -17,7 +17,7 @@ import (
 // and re-auth tokens all use it; either output may be left undeclared.
 // crypto/rand.Read never returns an error (since Go 1.24 it crashes
 // instead), so the only error path is an output write.
-func NewOpaqueToken(ctx toulmin.Context, backing toulmin.Backing) error {
+func NewOpaqueToken(ctx tangine.Context, backing tangine.Backing) error {
 	b := make([]byte, 32)
 	_, _ = rand.Read(b)
 	token := hex.EncodeToString(b)

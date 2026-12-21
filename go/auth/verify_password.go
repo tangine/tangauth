@@ -3,7 +3,7 @@
 package auth
 
 import (
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 	"golang.org/x/crypto/bcrypt"
 )
 
@@ -18,12 +18,12 @@ import (
 // -1 with ErrNoPasswordHash as evidence. Other -1 evidence is the bcrypt
 // error (bcrypt.ErrMismatchedHashAndPassword, bcrypt.ErrHashTooShort, ...) or
 // the input error. Callers map -1 to 401.
-func VerifyPassword(ctx toulmin.Context, backing toulmin.Backing) (float64, any) {
-	hash, err := toulmin.OptArg[string](ctx, backing, "password-hash")
+func VerifyPassword(ctx tangine.Context, backing tangine.Backing) (float64, any) {
+	hash, err := tangine.OptArg[string](ctx, backing, "password-hash")
 	if err != nil {
 		return -1, err
 	}
-	password, err := toulmin.Arg[string](ctx, backing, "password")
+	password, err := tangine.Arg[string](ctx, backing, "password")
 	if err != nil {
 		return -1, err
 	}

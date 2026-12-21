@@ -2,7 +2,7 @@
 //ff:what newAuthzGraph — authz 판정 그래프: 일반 규칙 denyByDefault 를 허용(policyAllows)이 반박하고 DISABLE_AUTHZ(authzDisabled)가 무효로 한다
 package authz
 
-import "github.com/toulminhq/toulmin/go/pkg/toulmin"
+import "github.com/tangine/tangine/go/pkg/tangine"
 
 // authzGraph is the judgment Check evaluates. A variable so a test can swap
 // in a graph whose evaluation fails.
@@ -12,8 +12,8 @@ var authzGraph = newAuthzGraph()
 // policy allows the request (the counter policyAllows) or authorization is
 // switched off (the exception authzDisabled). Check allows when
 // denyByDefault does not prevail.
-func newAuthzGraph() *toulmin.Graph {
-	g := toulmin.NewGraph("authz:check")
+func newAuthzGraph() *tangine.Graph {
+	g := tangine.NewGraph("authz:check")
 	deny := g.Rule(denyByDefault)
 	g.Counter(policyAllows).Attacks(deny)
 	g.Except(authzDisabled).Attacks(deny)

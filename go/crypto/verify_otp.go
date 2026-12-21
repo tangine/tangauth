@@ -6,7 +6,7 @@ import (
 	"fmt"
 
 	"github.com/pquerna/otp/totp"
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // @func verifyOTP
@@ -17,12 +17,12 @@ import (
 // base32 secret). It returns +1 when the code is valid now, and -1 with the
 // error "invalid OTP code" as evidence when it is not. A missing or mistyped
 // input is also -1, with that input error as evidence.
-func VerifyOTP(ctx toulmin.Context, backing toulmin.Backing) (float64, any) {
-	code, err := toulmin.Arg[string](ctx, backing, "code")
+func VerifyOTP(ctx tangine.Context, backing tangine.Backing) (float64, any) {
+	code, err := tangine.Arg[string](ctx, backing, "code")
 	if err != nil {
 		return -1, err
 	}
-	secret, err := toulmin.Arg[string](ctx, backing, "secret")
+	secret, err := tangine.Arg[string](ctx, backing, "secret")
 	if err != nil {
 		return -1, err
 	}

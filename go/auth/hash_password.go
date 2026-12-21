@@ -3,7 +3,7 @@
 package auth
 
 import (
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 	"golang.org/x/crypto/bcrypt"
 )
 
@@ -14,8 +14,8 @@ import (
 // (cost = bcrypt.DefaultCost) and writes the hash to the output
 // hashed-password. A bcrypt failure (e.g. a password over 72 bytes) is
 // returned as is.
-func HashPassword(ctx toulmin.Context, backing toulmin.Backing) error {
-	password, err := toulmin.Arg[string](ctx, backing, "password")
+func HashPassword(ctx tangine.Context, backing tangine.Backing) error {
+	password, err := tangine.Arg[string](ctx, backing, "password")
 	if err != nil {
 		return err
 	}

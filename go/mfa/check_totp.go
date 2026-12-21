@@ -5,7 +5,7 @@ package mfa
 import (
 	"strings"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // CheckTotp is a do. Inputs: user-id (int64), secret-enc (NewTotpSecret's
@@ -17,20 +17,20 @@ import (
 // claims atomically in storage. A secret that cannot be decrypted (missing or
 // wrong key, damaged ciphertext, another user's row) is an error, not a
 // failed code.
-func CheckTotp(ctx toulmin.Context, backing toulmin.Backing) error {
-	userID, err := toulmin.Arg[int64](ctx, backing, "user-id")
+func CheckTotp(ctx tangine.Context, backing tangine.Backing) error {
+	userID, err := tangine.Arg[int64](ctx, backing, "user-id")
 	if err != nil {
 		return err
 	}
-	secretEnc, err := toulmin.Arg[string](ctx, backing, "secret-enc")
+	secretEnc, err := tangine.Arg[string](ctx, backing, "secret-enc")
 	if err != nil {
 		return err
 	}
-	code, err := toulmin.Arg[string](ctx, backing, "code")
+	code, err := tangine.Arg[string](ctx, backing, "code")
 	if err != nil {
 		return err
 	}
-	lastUsed, err := toulmin.Arg[int64](ctx, backing, "last-used-step")
+	lastUsed, err := tangine.Arg[int64](ctx, backing, "last-used-step")
 	if err != nil {
 		return err
 	}

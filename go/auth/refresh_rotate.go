@@ -6,7 +6,7 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // @func refreshRotate
@@ -28,8 +28,8 @@ import (
 // old-hash if it is still active (none → 401, which also catches reuse),
 // then store refresh-hash with expires-at. Every failure here stops the
 // workflow (callers map it to 401).
-func RefreshRotate(ctx toulmin.Context, backing toulmin.Backing) error {
-	refreshToken, err := toulmin.Arg[string](ctx, backing, "refresh-token")
+func RefreshRotate(ctx tangine.Context, backing tangine.Backing) error {
+	refreshToken, err := tangine.Arg[string](ctx, backing, "refresh-token")
 	if err != nil {
 		return err
 	}

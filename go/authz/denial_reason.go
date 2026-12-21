@@ -5,12 +5,12 @@ package authz
 import (
 	"errors"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // denialReason returns the evidence error of the counter (policyAllows) in a
 // denial trace: why the policy did not allow. Without one it is "forbidden".
-func denialReason(trace []toulmin.TraceEntry) error {
+func denialReason(trace []tangine.TraceEntry) error {
 	for _, e := range trace {
 		if err, ok := e.Evidence.(error); ok && e.Role == "counter" {
 			return err

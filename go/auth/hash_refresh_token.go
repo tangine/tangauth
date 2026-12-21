@@ -3,8 +3,8 @@
 package auth
 
 import (
-	"github.com/toulminhq/tangoauth/go/crypto"
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangauth/go/crypto"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // HashRefreshToken is a do: it writes the sha256 hex digest of the input
@@ -13,6 +13,6 @@ import (
 // tokens through its model by this hash only; this function touches no
 // storage. A Logout op hashes the presented refresh token with it and
 // revokes the matching row through the model.
-func HashRefreshToken(ctx toulmin.Context, backing toulmin.Backing) error {
+func HashRefreshToken(ctx tangine.Context, backing tangine.Backing) error {
 	return crypto.HashToken(ctx, backing)
 }

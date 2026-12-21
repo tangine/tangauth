@@ -5,32 +5,32 @@ package authz
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // TestCheckInput covers missing and mistyped inputs.
 func TestCheckInput(t *testing.T) {
-	in := func(name string, v any) toulmin.InSpec { return toulmin.InSpec{Name: name, Value: v} }
-	base := toulmin.Backing{in("action", "Read"), in("resource", "gig")}
+	in := func(name string, v any) tangine.InSpec { return tangine.InSpec{Name: name, Value: v} }
+	base := tangine.Backing{in("action", "Read"), in("resource", "gig")}
 	errCases := []struct {
 		name    string
-		backing toulmin.Backing
+		backing tangine.Backing
 	}{
-		{"missing action", toulmin.Backing{}},
-		{"missing resource", toulmin.Backing{in("action", "Read")}},
-		{"mistyped resource-id", append(append(toulmin.Backing{}, base...), in("resource-id", int64(9)))},
-		{"mistyped owners", append(append(toulmin.Backing{}, base...), in("owners", map[string]any{}))},
+		{"missing action", tangine.Backing{}},
+		{"missing resource", tangine.Backing{in("action", "Read")}},
+		{"mistyped resource-id", append(append(tangine.Backing{}, base...), in("resource-id", int64(9)))},
+		{"mistyped owners", append(append(tangine.Backing{}, base...), in("owners", map[string]any{}))},
 	}
 	for _, c := range errCases {
 		t.Run(c.name, func(t *testing.T) {
-			err := checkInput(toulmin.NewContext(), c.backing)
+			err := checkInput(tangine.NewContext(), c.backing)
 			if err == nil {
 				t.Fatal("expected input error")
 			}
 		})
 	}
 
-	if err := checkInput(toulmin.NewContext(), base); err != nil {
+	if err := checkInput(tangine.NewContext(), base); err != nil {
 		t.Fatal(err)
 	}
 }

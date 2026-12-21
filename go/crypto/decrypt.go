@@ -9,7 +9,7 @@ import (
 	"encoding/hex"
 	"fmt"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // @func decrypt
@@ -19,12 +19,12 @@ import (
 // and key (32-byte hex) and writes plaintext. It fails on a base64 or hex
 // decode error, a bad key size, "ciphertext too short", or a GCM
 // authentication failure (tampering or a wrong key).
-func Decrypt(ctx toulmin.Context, backing toulmin.Backing) error {
-	ciphertext, err := toulmin.Arg[string](ctx, backing, "ciphertext")
+func Decrypt(ctx tangine.Context, backing tangine.Backing) error {
+	ciphertext, err := tangine.Arg[string](ctx, backing, "ciphertext")
 	if err != nil {
 		return err
 	}
-	key, err := toulmin.Arg[string](ctx, backing, "key")
+	key, err := tangine.Arg[string](ctx, backing, "key")
 	if err != nil {
 		return err
 	}

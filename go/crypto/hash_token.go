@@ -6,14 +6,14 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // HashToken is a do: it writes the SHA-256 of token as 64 lowercase hex
 // characters to hash. Reset, verification and opaque session tokens are
 // stored only as this hash and looked up by hashing the presented token.
-func HashToken(ctx toulmin.Context, backing toulmin.Backing) error {
-	token, err := toulmin.Arg[string](ctx, backing, "token")
+func HashToken(ctx tangine.Context, backing tangine.Backing) error {
+	token, err := tangine.Arg[string](ctx, backing, "token")
 	if err != nil {
 		return err
 	}

@@ -1,11 +1,11 @@
 //ff:type feature=auth type=model
-//ff:what Funcs — auth 패키지의 TANGO 호출 함수 (비밀번호·리셋 토큰·JWT 발급/검증·refresh 회전·refresh 해시)
+//ff:what Funcs — auth 패키지의 TANGDOWN 호출 함수 (비밀번호·리셋 토큰·JWT 발급/검증·refresh 회전·refresh 해시)
 package auth
 
-import "github.com/toulminhq/toulmin/go/pkg/toulmin"
+import "github.com/tangine/tangine/go/pkg/tangine"
 
-// Funcs lists the functions TANGO documents may call from this package.
-var Funcs = toulmin.Registry{
+// Funcs lists the functions TANGDOWN documents may call from this package.
+var Funcs = tangine.Registry{
 	"HashPassword": {Fn: HashPassword, Usage: `
 in:
   password: string

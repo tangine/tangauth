@@ -6,7 +6,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // TestDenialReason covers denialReason: the counter's error evidence wins;
@@ -16,13 +16,13 @@ func TestDenialReason(t *testing.T) {
 	cause := errors.New("policy said no")
 	cases := []struct {
 		name  string
-		trace []toulmin.TraceEntry
+		trace []tangine.TraceEntry
 		want  string
 	}{
 		{"empty trace", nil, "forbidden"},
-		{"error on another role", []toulmin.TraceEntry{{Role: "rule", Evidence: cause}}, "forbidden"},
-		{"counter without error", []toulmin.TraceEntry{{Role: "counter", Evidence: "text"}}, "forbidden"},
-		{"counter error", []toulmin.TraceEntry{{Role: "rule"}, {Role: "counter", Evidence: cause}}, "policy said no"},
+		{"error on another role", []tangine.TraceEntry{{Role: "rule", Evidence: cause}}, "forbidden"},
+		{"counter without error", []tangine.TraceEntry{{Role: "counter", Evidence: "text"}}, "forbidden"},
+		{"counter error", []tangine.TraceEntry{{Role: "rule"}, {Role: "counter", Evidence: cause}}, "policy said no"},
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {

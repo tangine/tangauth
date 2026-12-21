@@ -5,14 +5,14 @@ package mfa
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
-func missingInputs(t *testing.T, fn func(toulmin.Context, toulmin.Backing) error, all toulmin.Backing) {
+func missingInputs(t *testing.T, fn func(tangine.Context, tangine.Backing) error, all tangine.Backing) {
 	t.Helper()
 	for i := range all {
-		if err := fn(toulmin.NewContext(), append(append(toulmin.Backing{}, all[:i]...), all[i+1:]...)); err == nil {
-			t.Fatalf("expected error without %s", all[i].(toulmin.InSpec).Name)
+		if err := fn(tangine.NewContext(), append(append(tangine.Backing{}, all[:i]...), all[i+1:]...)); err == nil {
+			t.Fatalf("expected error without %s", all[i].(tangine.InSpec).Name)
 		}
 	}
 }

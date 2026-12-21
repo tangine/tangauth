@@ -6,12 +6,12 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestBackupCodes(t *testing.T) {
 	t.Setenv(testKeyEnv, testKey)
-	ctx := toulmin.NewContext()
+	ctx := tangine.NewContext()
 	if err := GenerateBackupCodes(ctx, keyBacking(in("user-id", int64(5)), out("codes"), out("hashes"))); err != nil {
 		t.Fatal(err)
 	}

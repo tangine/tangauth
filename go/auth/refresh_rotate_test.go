@@ -8,40 +8,40 @@ import (
 	"testing"
 	"time"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestRefreshRotate(t *testing.T) {
 	useJWTConfig(t)
-	ctx := toulmin.NewContext()
+	ctx := tangine.NewContext()
 	claims := map[string]any{"user_id": int64(9007199254740993), "role": "admin", "org_id": 42}
-	in := func(tok string) toulmin.InSpec { return toulmin.InSpec{Name: "refresh-token", Value: tok} }
-	outs := []toulmin.Spec{
-		toulmin.OutSpec{Name: "claims", Path: []string{"claims"}},
-		toulmin.OutSpec{Name: "old-hash", Path: []string{"old"}},
-		toulmin.OutSpec{Name: "access-token", Path: []string{"access"}},
-		toulmin.OutSpec{Name: "refresh-token", Path: []string{"refresh"}},
-		toulmin.OutSpec{Name: "refresh-hash", Path: []string{"refresh-hash"}},
-		toulmin.OutSpec{Name: "expires-at", Path: []string{"exp"}},
+	in := func(tok string) tangine.InSpec { return tangine.InSpec{Name: "refresh-token", Value: tok} }
+	outs := []tangine.Spec{
+		tangine.OutSpec{Name: "claims", Path: []string{"claims"}},
+		tangine.OutSpec{Name: "old-hash", Path: []string{"old"}},
+		tangine.OutSpec{Name: "access-token", Path: []string{"access"}},
+		tangine.OutSpec{Name: "refresh-token", Path: []string{"refresh"}},
+		tangine.OutSpec{Name: "refresh-hash", Path: []string{"refresh-hash"}},
+		tangine.OutSpec{Name: "expires-at", Path: []string{"exp"}},
 	}
 	tok, _, err := signToken(currentConfig(), 2*time.Hour, "RefreshTTL", claims)
 	if err != nil {
 		t.Fatal(err)
 	}
 
-	if err := RefreshRotate(ctx, toulmin.Backing{}); err == nil {
+	if err := RefreshRotate(ctx, tangine.Backing{}); err == nil {
 		t.Fatal("expected missing-input error")
 	}
-	if err := RefreshRotate(ctx, toulmin.Backing{in("garbage.not.jwt")}); err == nil || !strings.HasPrefix(err.Error(), "auth: verify refresh token:") {
+	if err := RefreshRotate(ctx, tangine.Backing{in("garbage.not.jwt")}); err == nil || !strings.HasPrefix(err.Error(), "auth: verify refresh token:") {
 		t.Fatalf("invalid JWT: %v", err)
 	}
 	access0, _, _ := signToken(currentConfig(), time.Minute, "AccessTTL", claims)
-	if err := RefreshRotate(ctx, toulmin.Backing{in(access0)}); err == nil || err.Error() != "auth: access token used as refresh token" {
+	if err := RefreshRotate(ctx, tangine.Backing{in(access0)}); err == nil || err.Error() != "auth: access token used as refresh token" {
 		t.Fatalf("access token as refresh: %v", err)
 	}
 
 	// Happy path: same claims re-signed, hashes of the old and new tokens.
-	if err := RefreshRotate(ctx, append(toulmin.Backing{in(tok)}, outs...)); err != nil {
+	if err := RefreshRotate(ctx, append(tangine.Backing{in(tok)}, outs...)); err != nil {
 		t.Fatalf("RefreshRotate: %v", err)
 	}
 	got := map[string]any{}
@@ -73,20 +73,20 @@ func TestRefreshRotate(t *testing.T) {
 
 	// Output failures, one per output.
 	for i := range outs {
-		bad := append(toulmin.Backing{}, outs...)
-		bad[i] = toulmin.OutSpec{Name: outs[i].(toulmin.OutSpec).Name}
-		if err := RefreshRotate(ctx, append(toulmin.Backing{in(tok)}, bad...)); err == nil {
-			t.Errorf("expected output error for %s", outs[i].(toulmin.OutSpec).Name)
+		bad := append(tangine.Backing{}, outs...)
+		bad[i] = tangine.OutSpec{Name: outs[i].(tangine.OutSpec).Name}
+		if err := RefreshRotate(ctx, append(tangine.Backing{in(tok)}, bad...)); err == nil {
+			t.Errorf("expected output error for %s", outs[i].(tangine.OutSpec).Name)
 		}
 	}
 
 	// Signing failures: a TTL removed after the token was issued.
 	Configure(Config{SecretEnv: "JWT_SECRET", RefreshTTL: time.Hour})
-	if err := RefreshRotate(ctx, toulmin.Backing{in(tok)}); err == nil || !strings.HasPrefix(err.Error(), "auth: issue access token:") {
+	if err := RefreshRotate(ctx, tangine.Backing{in(tok)}); err == nil || !strings.HasPrefix(err.Error(), "auth: issue access token:") {
 		t.Fatalf("access signing: %v", err)
 	}
 	Configure(Config{SecretEnv: "JWT_SECRET", AccessTTL: time.Minute})
-	if err := RefreshRotate(ctx, toulmin.Backing{in(tok)}); err == nil || !strings.HasPrefix(err.Error(), "auth: issue refresh token:") {
+	if err := RefreshRotate(ctx, tangine.Backing{in(tok)}); err == nil || !strings.HasPrefix(err.Error(), "auth: issue refresh token:") {
 		t.Fatalf("refresh signing: %v", err)
 	}
 }

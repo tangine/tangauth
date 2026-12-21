@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestVerifyTokenRefusesRefresh(t *testing.T) {
@@ -20,11 +20,11 @@ func TestVerifyTokenRefusesRefresh(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	out := toulmin.OutSpec{Name: "claims", Path: []string{"me"}}
-	if err := VerifyToken(toulmin.NewContext(), toulmin.Backing{toulmin.InSpec{Name: "token", Value: access}, out}); err != nil {
+	out := tangine.OutSpec{Name: "claims", Path: []string{"me"}}
+	if err := VerifyToken(tangine.NewContext(), tangine.Backing{tangine.InSpec{Name: "token", Value: access}, out}); err != nil {
 		t.Fatalf("access token: %v", err)
 	}
-	err = VerifyToken(toulmin.NewContext(), toulmin.Backing{toulmin.InSpec{Name: "token", Value: refresh}, out})
+	err = VerifyToken(tangine.NewContext(), tangine.Backing{tangine.InSpec{Name: "token", Value: refresh}, out})
 	if err == nil || err.Error() != "auth: refresh token used as access token" {
 		t.Fatalf("refresh token as access: %v", err)
 	}

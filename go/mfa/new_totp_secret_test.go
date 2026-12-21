@@ -7,15 +7,15 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestNewTotpSecret(t *testing.T) {
 	t.Setenv(testKeyEnv, testKey)
-	ctx := toulmin.NewContext()
-	args := toulmin.Backing{in("user-id", int64(42)), in("account-name", "a@b.c"), in("issuer", "nisabit")}
-	outs := toulmin.Backing{out("secret"), out("secret-enc"), out("otpauth-uri")}
-	if err := NewTotpSecret(ctx, keyBacking(append(append(toulmin.Backing{}, args...), outs...)...)); err != nil {
+	ctx := tangine.NewContext()
+	args := tangine.Backing{in("user-id", int64(42)), in("account-name", "a@b.c"), in("issuer", "nisabit")}
+	outs := tangine.Backing{out("secret"), out("secret-enc"), out("otpauth-uri")}
+	if err := NewTotpSecret(ctx, keyBacking(append(append(tangine.Backing{}, args...), outs...)...)); err != nil {
 		t.Fatal(err)
 	}
 	secret, _ := ctx.Get("secret")
@@ -33,8 +33,8 @@ func TestNewTotpSecret(t *testing.T) {
 	}
 	all := keyBacking(args...)
 	for i := range all {
-		if err := NewTotpSecret(ctx, append(append(toulmin.Backing{}, all[:i]...), all[i+1:]...)); err == nil {
-			t.Fatalf("expected error without %s", all[i].(toulmin.InSpec).Name)
+		if err := NewTotpSecret(ctx, append(append(tangine.Backing{}, all[:i]...), all[i+1:]...)); err == nil {
+			t.Fatalf("expected error without %s", all[i].(tangine.InSpec).Name)
 		}
 	}
 	if err := NewTotpSecret(ctx, keyBacking(in("user-id", int64(0)), args[1], args[2])); err == nil {

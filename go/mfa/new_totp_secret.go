@@ -8,7 +8,7 @@ import (
 	"net/url"
 	"strconv"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // NewTotpSecret is a do. Inputs: user-id (int64, > 0), account-name (shown in
@@ -21,16 +21,16 @@ import (
 //	otpauth-uri — otpauth://totp/<issuer>:<account-name>?secret&issuer&algorithm=SHA1&digits=6&period=30
 //
 // A non-positive user-id or a missing or malformed master key is an error.
-func NewTotpSecret(ctx toulmin.Context, backing toulmin.Backing) error {
-	userID, err := toulmin.Arg[int64](ctx, backing, "user-id")
+func NewTotpSecret(ctx tangine.Context, backing tangine.Backing) error {
+	userID, err := tangine.Arg[int64](ctx, backing, "user-id")
 	if err != nil {
 		return err
 	}
-	accountName, err := toulmin.Arg[string](ctx, backing, "account-name")
+	accountName, err := tangine.Arg[string](ctx, backing, "account-name")
 	if err != nil {
 		return err
 	}
-	issuer, err := toulmin.Arg[string](ctx, backing, "issuer")
+	issuer, err := tangine.Arg[string](ctx, backing, "issuer")
 	if err != nil {
 		return err
 	}

@@ -7,17 +7,17 @@ import (
 	"testing"
 	"time"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestRefreshToken(t *testing.T) {
 	useJWTConfig(t)
-	ctx := toulmin.NewContext()
-	backing := toulmin.Backing{
-		toulmin.InSpec{Name: "claims", Value: map[string]any{"user_id": int64(7)}},
-		toulmin.OutSpec{Name: "refresh-token", Path: []string{"r"}},
-		toulmin.OutSpec{Name: "expires-at", Path: []string{"r-exp"}},
-		toulmin.OutSpec{Name: "hash", Path: []string{"r-hash"}},
+	ctx := tangine.NewContext()
+	backing := tangine.Backing{
+		tangine.InSpec{Name: "claims", Value: map[string]any{"user_id": int64(7)}},
+		tangine.OutSpec{Name: "refresh-token", Path: []string{"r"}},
+		tangine.OutSpec{Name: "expires-at", Path: []string{"r-exp"}},
+		tangine.OutSpec{Name: "hash", Path: []string{"r-hash"}},
 	}
 	if err := RefreshToken(ctx, backing); err != nil {
 		t.Fatalf("RefreshToken: %v", err)
@@ -35,17 +35,17 @@ func TestRefreshToken(t *testing.T) {
 		t.Fatalf("parse: %v, %v", claims, err)
 	}
 
-	if err := RefreshToken(ctx, toulmin.Backing{toulmin.OutSpec{Name: "refresh-token"}}); err == nil {
+	if err := RefreshToken(ctx, tangine.Backing{tangine.OutSpec{Name: "refresh-token"}}); err == nil {
 		t.Fatal("expected refresh-token output error")
 	}
-	if err := RefreshToken(ctx, toulmin.Backing{toulmin.OutSpec{Name: "expires-at"}}); err == nil {
+	if err := RefreshToken(ctx, tangine.Backing{tangine.OutSpec{Name: "expires-at"}}); err == nil {
 		t.Fatal("expected expires-at output error")
 	}
-	if err := RefreshToken(ctx, toulmin.Backing{toulmin.OutSpec{Name: "hash"}}); err == nil {
+	if err := RefreshToken(ctx, tangine.Backing{tangine.OutSpec{Name: "hash"}}); err == nil {
 		t.Fatal("expected hash output error")
 	}
 	Configure(Config{SecretEnv: "JWT_SECRET", AccessTTL: time.Minute})
-	if err := RefreshToken(ctx, toulmin.Backing{}); err == nil || err.Error() != "auth: RefreshTTL not configured" {
+	if err := RefreshToken(ctx, tangine.Backing{}); err == nil || err.Error() != "auth: RefreshTTL not configured" {
 		t.Fatalf("RefreshTTL: %v", err)
 	}
 }

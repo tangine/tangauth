@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestVerifyToken(t *testing.T) {
@@ -15,9 +15,9 @@ func TestVerifyToken(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	ctx := toulmin.NewContext()
-	in := toulmin.InSpec{Name: "token", Value: tok}
-	if err := VerifyToken(ctx, toulmin.Backing{in, toulmin.OutSpec{Name: "claims", Path: []string{"me"}}}); err != nil {
+	ctx := tangine.NewContext()
+	in := tangine.InSpec{Name: "token", Value: tok}
+	if err := VerifyToken(ctx, tangine.Backing{in, tangine.OutSpec{Name: "claims", Path: []string{"me"}}}); err != nil {
 		t.Fatalf("VerifyToken: %v", err)
 	}
 	v, _ := ctx.Get("me")
@@ -26,13 +26,13 @@ func TestVerifyToken(t *testing.T) {
 		t.Fatalf("claims: %#v", v)
 	}
 
-	if err := VerifyToken(ctx, toulmin.Backing{}); err == nil {
+	if err := VerifyToken(ctx, tangine.Backing{}); err == nil {
 		t.Fatal("expected missing-input error")
 	}
-	if err := VerifyToken(ctx, toulmin.Backing{toulmin.InSpec{Name: "token", Value: "garbage.not.jwt"}}); err == nil {
+	if err := VerifyToken(ctx, tangine.Backing{tangine.InSpec{Name: "token", Value: "garbage.not.jwt"}}); err == nil {
 		t.Fatal("expected invalid-token error")
 	}
-	if err := VerifyToken(ctx, toulmin.Backing{in, toulmin.OutSpec{Name: "claims"}}); err == nil {
+	if err := VerifyToken(ctx, tangine.Backing{in, tangine.OutSpec{Name: "claims"}}); err == nil {
 		t.Fatal("expected output error")
 	}
 }

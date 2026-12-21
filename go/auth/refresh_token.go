@@ -2,14 +2,14 @@
 //ff:what RefreshToken — do: claims 로 HS256 리프레시 토큰을 서명해 refresh-token·expires-at·hash 로 낸다
 package auth
 
-import "github.com/toulminhq/toulmin/go/pkg/toulmin"
+import "github.com/tangine/tangine/go/pkg/tangine"
 
 // RefreshToken is a do: IssueToken with Config.RefreshTTL. It writes
 // refresh-token, expires-at and hash (the token's sha256 hex, as
 // HashRefreshToken). It stores nothing: the issuing op saves hash (with
 // expires-at) through its model so a later refresh can be checked against
 // it.
-func RefreshToken(ctx toulmin.Context, backing toulmin.Backing) error {
+func RefreshToken(ctx tangine.Context, backing tangine.Backing) error {
 	claims, _ := backing.Get(ctx, "claims")
 	cfg := currentConfig()
 	claims, err := sessionClaims(ctx, backing, cfg, claims)

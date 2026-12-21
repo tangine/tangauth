@@ -6,27 +6,27 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestGenerateOTP(t *testing.T) {
-	ctx := toulmin.NewContext()
-	issuer := toulmin.InSpec{Name: "issuer", Value: "ACME"}
-	account := toulmin.InSpec{Name: "account-name", Value: "user@example.com"}
-	err := GenerateOTP(ctx, toulmin.Backing{issuer, account,
-		toulmin.OutSpec{Name: "secret", Path: []string{"s"}},
-		toulmin.OutSpec{Name: "url", Path: []string{"u"}},
+	ctx := tangine.NewContext()
+	issuer := tangine.InSpec{Name: "issuer", Value: "ACME"}
+	account := tangine.InSpec{Name: "account-name", Value: "user@example.com"}
+	err := GenerateOTP(ctx, tangine.Backing{issuer, account,
+		tangine.OutSpec{Name: "secret", Path: []string{"s"}},
+		tangine.OutSpec{Name: "url", Path: []string{"u"}},
 	})
 	s, _ := ctx.Get("s")
 	u, _ := ctx.Get("u")
 	if err != nil || s == "" || !strings.HasPrefix(u.(string), "otpauth://totp/") {
 		t.Fatalf("generate: %v %v %v", err, s, u)
 	}
-	bad := []toulmin.Backing{
+	bad := []tangine.Backing{
 		{},
 		{issuer},
-		{toulmin.InSpec{Name: "issuer", Value: ""}, account},
-		{issuer, account, toulmin.OutSpec{Name: "secret"}},
+		{tangine.InSpec{Name: "issuer", Value: ""}, account},
+		{issuer, account, tangine.OutSpec{Name: "secret"}},
 	}
 	for i, sp := range bad {
 		if err := GenerateOTP(ctx, sp); err == nil {

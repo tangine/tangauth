@@ -4,7 +4,7 @@ package crypto
 
 import (
 	"github.com/pquerna/otp/totp"
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // @func generateOTP
@@ -13,12 +13,12 @@ import (
 // GenerateOTP reads issuer and account-name and writes secret (base32 TOTP
 // secret) and url (otpauth://totp/... for a QR code). An error from
 // totp.Generate (e.g. an empty issuer or account-name) is returned as is.
-func GenerateOTP(ctx toulmin.Context, backing toulmin.Backing) error {
-	issuer, err := toulmin.Arg[string](ctx, backing, "issuer")
+func GenerateOTP(ctx tangine.Context, backing tangine.Backing) error {
+	issuer, err := tangine.Arg[string](ctx, backing, "issuer")
 	if err != nil {
 		return err
 	}
-	accountName, err := toulmin.Arg[string](ctx, backing, "account-name")
+	accountName, err := tangine.Arg[string](ctx, backing, "account-name")
 	if err != nil {
 		return err
 	}

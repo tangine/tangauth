@@ -3,13 +3,13 @@
 package authz
 
 import (
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 	"testing"
 )
 
 func TestInit(t *testing.T) {
 	t.Setenv("DISABLE_AUTHZ", "")
-	if err := Init(func(toulmin.Context, toulmin.Backing) (float64, any) { return 1, nil }, nil); err != nil {
+	if err := Init(func(tangine.Context, tangine.Backing) (float64, any) { return 1, nil }, nil); err != nil {
 		t.Fatal(err)
 	}
 	if err := Init(nil, nil); err == nil || globalPolicy != nil {

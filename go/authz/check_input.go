@@ -2,18 +2,18 @@
 //ff:what checkInput — 필수 입력과 선택 입력의 타입을 검증한다
 package authz
 
-import "github.com/toulminhq/toulmin/go/pkg/toulmin"
+import "github.com/tangine/tangine/go/pkg/tangine"
 
-func checkInput(ctx toulmin.Context, backing toulmin.Backing) error {
-	if _, err := toulmin.Arg[string](ctx, backing, "action"); err != nil {
+func checkInput(ctx tangine.Context, backing tangine.Backing) error {
+	if _, err := tangine.Arg[string](ctx, backing, "action"); err != nil {
 		return err
 	}
-	if _, err := toulmin.Arg[string](ctx, backing, "resource"); err != nil {
+	if _, err := tangine.Arg[string](ctx, backing, "resource"); err != nil {
 		return err
 	}
-	if _, err := toulmin.OptArg[string](ctx, backing, "resource-id"); err != nil {
+	if _, err := tangine.OptArg[string](ctx, backing, "resource-id"); err != nil {
 		return err
 	}
-	_, err := toulmin.OptArg[map[string]map[string]any](ctx, backing, "owners")
+	_, err := tangine.OptArg[map[string]map[string]any](ctx, backing, "owners")
 	return err
 }

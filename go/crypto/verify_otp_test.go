@@ -7,7 +7,7 @@ import (
 	"time"
 
 	"github.com/pquerna/otp/totp"
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestVerifyOTP(t *testing.T) {
@@ -16,15 +16,15 @@ func TestVerifyOTP(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	ctx := toulmin.NewContext()
-	sec := toulmin.InSpec{Name: "secret", Value: secret}
-	if v, ev := VerifyOTP(ctx, toulmin.Backing{toulmin.InSpec{Name: "code", Value: code}, sec}); v != 1 || ev != nil {
+	ctx := tangine.NewContext()
+	sec := tangine.InSpec{Name: "secret", Value: secret}
+	if v, ev := VerifyOTP(ctx, tangine.Backing{tangine.InSpec{Name: "code", Value: code}, sec}); v != 1 || ev != nil {
 		t.Fatalf("valid: %v %v", v, ev)
 	}
-	bad := []toulmin.Backing{
+	bad := []tangine.Backing{
 		{},
-		{toulmin.InSpec{Name: "code", Value: code}},
-		{toulmin.InSpec{Name: "code", Value: "abcdef"}, sec},
+		{tangine.InSpec{Name: "code", Value: code}},
+		{tangine.InSpec{Name: "code", Value: "abcdef"}, sec},
 	}
 	for i, s := range bad {
 		if v, ev := VerifyOTP(ctx, s); v != -1 || ev == nil {

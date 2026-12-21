@@ -5,12 +5,12 @@ package auth
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestGenerateResetToken(t *testing.T) {
-	ctx := toulmin.NewContext()
-	backing := toulmin.Backing{toulmin.OutSpec{Name: "token", Path: []string{"tok"}}, toulmin.OutSpec{Name: "hash", Path: []string{"h"}}}
+	ctx := tangine.NewContext()
+	backing := tangine.Backing{tangine.OutSpec{Name: "token", Path: []string{"tok"}}, tangine.OutSpec{Name: "hash", Path: []string{"h"}}}
 	if err := GenerateResetToken(ctx, backing); err != nil {
 		t.Fatal(err)
 	}

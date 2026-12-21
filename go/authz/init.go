@@ -6,15 +6,15 @@ import (
 	"errors"
 	"os"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
-var globalPolicy func(toulmin.Context, toulmin.Backing) (float64, any)
+var globalPolicy func(tangine.Context, tangine.Backing) (float64, any)
 var globalOwnerships []OwnershipMapping
 
 // Init registers the trusted application rule before serving requests.
 // Passing nil clears any previous rule.
-func Init(policy func(toulmin.Context, toulmin.Backing) (float64, any), ownerships []OwnershipMapping) error {
+func Init(policy func(tangine.Context, tangine.Backing) (float64, any), ownerships []OwnershipMapping) error {
 	globalPolicy, globalOwnerships = policy, ownerships
 	if policy == nil && os.Getenv("DISABLE_AUTHZ") != "1" {
 		return errors.New("authz policy is required")

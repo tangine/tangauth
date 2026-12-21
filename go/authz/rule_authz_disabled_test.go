@@ -5,7 +5,7 @@ package authz
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // TestAuthzDisabled covers both branches of authzDisabled.
@@ -21,7 +21,7 @@ func TestAuthzDisabled(t *testing.T) {
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {
-			ctx := toulmin.NewContext()
+			ctx := tangine.NewContext()
 			for k, v := range c.facts {
 				ctx.Set(k, v)
 			}

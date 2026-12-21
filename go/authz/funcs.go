@@ -1,11 +1,11 @@
 //ff:type feature=authz type=model
-//ff:what Funcs — the authz package's TANGO-callable functions (Check)
+//ff:what Funcs — the authz package's TANGDOWN-callable functions (Check)
 package authz
 
-import "github.com/toulminhq/toulmin/go/pkg/toulmin"
+import "github.com/tangine/tangine/go/pkg/tangine"
 
-// Funcs lists the functions TANGO documents may call from this package.
-var Funcs = toulmin.Registry{
+// Funcs lists the functions TANGDOWN documents may call from this package.
+var Funcs = tangine.Registry{
 	"Check": {Fn: Check, Usage: `
 in:
   action: string

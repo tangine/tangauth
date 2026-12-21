@@ -1,5 +1,5 @@
 # Security policy
 
-Report suspected vulnerabilities in tangoauth through [GitHub private vulnerability reporting](https://github.com/toulminhq/tangoauth/security/advisories/new). Please keep sensitive details out of public issues.
+Report suspected vulnerabilities in tangauth through [GitHub private vulnerability reporting](https://github.com/tangine/tangauth/security/advisories/new). Please keep sensitive details out of public issues.
 
 Include the affected version or commit, language and runtime, observed impact, and a minimal example with synthetic data. Omit credentials, private documents, and personal information.

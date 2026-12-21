@@ -7,12 +7,12 @@ import (
 	"testing"
 	"time"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestCheckTotp(t *testing.T) {
 	t.Setenv(testKeyEnv, testKey)
-	ctx := toulmin.NewContext()
+	ctx := tangine.NewContext()
 	raw := []byte("12345678901234567890")
 	enc, err := encryptSecret(testKeyEnv, "nisabit", 42, raw)
 	if err != nil {
@@ -22,7 +22,7 @@ func TestCheckTotp(t *testing.T) {
 	now = func() time.Time { return fixed }
 	defer func() { now = time.Now }()
 	step := fixed.Unix() / 30
-	check := func(uid int64, code string, last int64, rest ...toulmin.Spec) (bool, int64, error) {
+	check := func(uid int64, code string, last int64, rest ...tangine.Spec) (bool, int64, error) {
 		backing := keyBacking(in("user-id", uid), in("secret-enc", enc), in("code", code), in("last-used-step", last), out("failed"), out("step"))
 		err := CheckTotp(ctx, append(backing, rest...))
 		f, _ := ctx.Get("failed")
@@ -52,8 +52,8 @@ func TestCheckTotp(t *testing.T) {
 	}
 	all := keyBacking(in("user-id", int64(42)), in("secret-enc", enc), in("code", "000000"), in("last-used-step", int64(0)))
 	for i := range all {
-		if err := CheckTotp(ctx, append(append(toulmin.Backing{}, all[:i]...), all[i+1:]...)); err == nil {
-			t.Fatalf("expected error without %s", all[i].(toulmin.InSpec).Name)
+		if err := CheckTotp(ctx, append(append(tangine.Backing{}, all[:i]...), all[i+1:]...)); err == nil {
+			t.Fatalf("expected error without %s", all[i].(tangine.InSpec).Name)
 		}
 	}
 	if err := CheckTotp(ctx, append(all, badOut("failed"))); err == nil {

@@ -1,13 +1,13 @@
 # auth
 
-비밀번호 해싱/검증, 비밀번호 리셋 토큰, JWT 발급/검증, refresh token 회전·해시, 인증 쿠키를 담당하는 인증 패키지. ssac `pkg/auth`를 toulmin rule/do 꼴로 옮긴 것이다.
+비밀번호 해싱/검증, 비밀번호 리셋 토큰, JWT 발급/검증, refresh token 회전·해시, 인증 쿠키를 담당하는 인증 패키지. ssac `pkg/auth`를 tangine rule/do 꼴로 옮긴 것이다.
 
 ## 개요
 
-로그인, 회원가입, 비밀번호 리셋, 토큰 갱신, 로그아웃 플로우에서 쓰는 업무 단계를 TANGO에서 부를 수 있는 rule/do 함수로 제공한다(`Funcs`). 비밀번호는 `bcrypt`, 리셋 토큰은 `crypto/rand`, JWT는 HS256(`golang-jwt/jwt/v5`)을 쓴다. 이 패키지는 DB에 접근하지 않고 저장소를 주입받지도 않는다. refresh token은 해시(sha256 hex)만 저장하는데, 그 저장·폐기 확인·폐기는 호출하는 TANGO op가 model 쿼리로 하고, 이 패키지는 받은 값만 처리해 토큰과 해시를 낸다(아래 "refresh 흐름"). 설정·쿠키 도우미는 평범한 Go API로 남는다.
+로그인, 회원가입, 비밀번호 리셋, 토큰 갱신, 로그아웃 플로우에서 쓰는 업무 단계를 TANGDOWN에서 부를 수 있는 rule/do 함수로 제공한다(`Funcs`). 비밀번호는 `bcrypt`, 리셋 토큰은 `crypto/rand`, JWT는 HS256(`golang-jwt/jwt/v5`)을 쓴다. 이 패키지는 DB에 접근하지 않고 저장소를 주입받지도 않는다. refresh token은 해시(sha256 hex)만 저장하는데, 그 저장·폐기 확인·폐기는 호출하는 TANGDOWN op가 model 쿼리로 하고, 이 패키지는 받은 값만 처리해 토큰과 해시를 낸다(아래 "refresh 흐름"). 설정·쿠키 도우미는 평범한 Go API로 남는다.
 
-- rule: `func(ctx toulmin.Context, backing toulmin.Backing) (float64, any)` — +1 성립, -1 불성립, 두 번째 값은 근거(실패 원인 error).
-- do: `func(ctx toulmin.Context, backing toulmin.Backing) error` — error를 돌려주면 업무가 멈춘다. 출력은 호출 자리가 선언한 것만 쓴다.
+- rule: `func(ctx tangine.Context, backing tangine.Backing) (float64, any)` — +1 성립, -1 불성립, 두 번째 값은 근거(실패 원인 error).
+- do: `func(ctx tangine.Context, backing tangine.Backing) error` — error를 돌려주면 업무가 멈춘다. 출력은 호출 자리가 선언한 것만 쓴다.
 
 ## 함수 (`Funcs`)
 
@@ -56,7 +56,7 @@ auth.Configure(auth.Config{
 })
 ```
 
-### refresh 흐름 (TANGO op가 지휘한다)
+### refresh 흐름 (TANGDOWN op가 지휘한다)
 
 auth 함수는 받은 값만 처리한다. refresh token 해시의 저장·폐기는 op가 model 쿼리로 하고, 그 쿼리는 features `data`에 드러난다.
 
@@ -67,24 +67,24 @@ auth 함수는 받은 값만 처리한다. refresh token 해시의 저장·폐�
 Go에서 rule/do 직접 호출:
 
 ```go
-ctx := toulmin.NewContext()
+ctx := tangine.NewContext()
 
-err := auth.HashPassword(ctx, toulmin.Backing{
-    toulmin.InSpec{Name: "password", Value: "s3cret"},
-    toulmin.OutSpec{Name: "hashed-password", Path: []string{"hash"}},
+err := auth.HashPassword(ctx, tangine.Backing{
+    tangine.InSpec{Name: "password", Value: "s3cret"},
+    tangine.OutSpec{Name: "hashed-password", Path: []string{"hash"}},
 })
 
 hash, _ := ctx.Get("hash")
-v, why := auth.VerifyPassword(ctx, toulmin.Backing{
-    toulmin.InSpec{Name: "password-hash", Value: hash},
-    toulmin.InSpec{Name: "password", Value: "s3cret"},
+v, why := auth.VerifyPassword(ctx, tangine.Backing{
+    tangine.InSpec{Name: "password-hash", Value: hash},
+    tangine.InSpec{Name: "password", Value: "s3cret"},
 })
 // v == 1 → 일치, v == -1 → 불일치(why 는 원인 error)
 
-err = auth.IssueToken(ctx, toulmin.Backing{
-    toulmin.InSpec{Name: "claims", Path: []string{"user"}},
-    toulmin.OutSpec{Name: "access-token", Path: []string{"access"}},
-    toulmin.OutSpec{Name: "expires-at", Path: []string{"access-exp"}},
+err = auth.IssueToken(ctx, tangine.Backing{
+    tangine.InSpec{Name: "claims", Path: []string{"user"}},
+    tangine.OutSpec{Name: "access-token", Path: []string{"access"}},
+    tangine.OutSpec{Name: "expires-at", Path: []string{"access-exp"}},
 })
 ```
 

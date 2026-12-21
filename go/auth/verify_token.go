@@ -5,7 +5,7 @@ package auth
 import (
 	"errors"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // VerifyToken is a do: it verifies the input token as an HS256-signed,
@@ -15,8 +15,8 @@ import (
 // signature, an expired token, a token without `exp`, a refresh token
 // (`typ` = "refresh"), or a missing secret is an error, which stops the
 // workflow (callers map it to 401).
-func VerifyToken(ctx toulmin.Context, backing toulmin.Backing) error {
-	token, err := toulmin.Arg[string](ctx, backing, "token")
+func VerifyToken(ctx tangine.Context, backing tangine.Backing) error {
+	token, err := tangine.Arg[string](ctx, backing, "token")
 	if err != nil {
 		return err
 	}

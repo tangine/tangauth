@@ -5,7 +5,7 @@ package mfa
 import (
 	"crypto/rand"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // GenerateBackupCodes is a do. Inputs: user-id (int64), key-env and domain.
@@ -13,8 +13,8 @@ import (
 // base32, 50 bits each; show them once) and hashes ([]string, the
 // HashBackupCode hash of each code, in the same order; store only these). A
 // missing or malformed master key is an error.
-func GenerateBackupCodes(ctx toulmin.Context, backing toulmin.Backing) error {
-	userID, err := toulmin.Arg[int64](ctx, backing, "user-id")
+func GenerateBackupCodes(ctx tangine.Context, backing tangine.Backing) error {
+	userID, err := tangine.Arg[int64](ctx, backing, "user-id")
 	if err != nil {
 		return err
 	}

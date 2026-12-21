@@ -2,7 +2,7 @@
 //ff:what HashBackupCode — do: 입력한 백업 코드의 사용자에 묶인 HMAC-SHA256 hex 를 hash 로 낸다 (대소문자·하이픈·공백 무시)
 package mfa
 
-import "github.com/toulminhq/toulmin/go/pkg/toulmin"
+import "github.com/tangine/tangine/go/pkg/tangine"
 
 // HashBackupCode is a do. Inputs: user-id (int64), code (as typed; case,
 // hyphens, spaces and tabs are ignored), key-env and domain. It writes hash,
@@ -10,12 +10,12 @@ import "github.com/toulminhq/toulmin/go/pkg/toulmin"
 // "backup-code v1" sub-key — the value GenerateBackupCodes stored, so the
 // caller looks the code up by it. A missing or malformed master key is an
 // error.
-func HashBackupCode(ctx toulmin.Context, backing toulmin.Backing) error {
-	userID, err := toulmin.Arg[int64](ctx, backing, "user-id")
+func HashBackupCode(ctx tangine.Context, backing tangine.Backing) error {
+	userID, err := tangine.Arg[int64](ctx, backing, "user-id")
 	if err != nil {
 		return err
 	}
-	code, err := toulmin.Arg[string](ctx, backing, "code")
+	code, err := tangine.Arg[string](ctx, backing, "code")
 	if err != nil {
 		return err
 	}

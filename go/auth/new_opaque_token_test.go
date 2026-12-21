@@ -7,12 +7,12 @@ import (
 	"encoding/hex"
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestNewOpaqueToken(t *testing.T) {
-	ctx := toulmin.NewContext()
-	backing := toulmin.Backing{toulmin.OutSpec{Name: "token", Path: []string{"tok"}}, toulmin.OutSpec{Name: "hash", Path: []string{"h"}}}
+	ctx := tangine.NewContext()
+	backing := tangine.Backing{tangine.OutSpec{Name: "token", Path: []string{"tok"}}, tangine.OutSpec{Name: "hash", Path: []string{"h"}}}
 	if err := NewOpaqueToken(ctx, backing); err != nil {
 		t.Fatal(err)
 	}
@@ -27,10 +27,10 @@ func TestNewOpaqueToken(t *testing.T) {
 	if v, _ := ctx.Get("tok"); v == tok {
 		t.Fatal("two tokens must differ")
 	}
-	if err := NewOpaqueToken(ctx, toulmin.Backing{toulmin.OutSpec{Name: "token"}}); err == nil {
+	if err := NewOpaqueToken(ctx, tangine.Backing{tangine.OutSpec{Name: "token"}}); err == nil {
 		t.Fatal("expected token output error")
 	}
-	if err := NewOpaqueToken(ctx, toulmin.Backing{toulmin.OutSpec{Name: "hash"}}); err == nil {
+	if err := NewOpaqueToken(ctx, tangine.Backing{tangine.OutSpec{Name: "hash"}}); err == nil {
 		t.Fatal("expected hash output error")
 	}
 }

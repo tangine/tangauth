@@ -6,14 +6,14 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
-func sessionClaims(ctx toulmin.Context, b toulmin.Backing, cfg Config, claims any) (any, error) {
+func sessionClaims(ctx tangine.Context, b tangine.Backing, cfg Config, claims any) (any, error) {
 	if b.Find("in:session-start") == nil {
 		return claims, nil
 	}
-	raw, err := toulmin.Arg[string](ctx, b, "session-start")
+	raw, err := tangine.Arg[string](ctx, b, "session-start")
 	if err != nil {
 		return nil, err
 	}

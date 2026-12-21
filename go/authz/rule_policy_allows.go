@@ -5,12 +5,12 @@ package authz
 import (
 	"errors"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
-func policyAllows(ctx toulmin.Context, _ toulmin.Backing) (float64, any) {
+func policyAllows(ctx tangine.Context, _ tangine.Backing) (float64, any) {
 	raw, _ := ctx.Get("policy")
-	policy, _ := raw.(func(toulmin.Context, toulmin.Backing) (float64, any))
+	policy, _ := raw.(func(tangine.Context, tangine.Backing) (float64, any))
 	if policy == nil {
 		return -1, errors.New("authz not initialized")
 	}
@@ -19,7 +19,7 @@ func policyAllows(ctx toulmin.Context, _ toulmin.Backing) (float64, any) {
 	}
 	original, _ := ctx.Get("ctx")
 	args, _ := ctx.Get("backing")
-	verdict, evidence := policy(original.(toulmin.Context), args.(toulmin.Backing))
+	verdict, evidence := policy(original.(tangine.Context), args.(tangine.Backing))
 	if err, ok := evidence.(error); ok {
 		return -1, err
 	}
