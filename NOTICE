@@ -54,7 +54,7 @@ Apache-2.0 NOTICE files of the modules above, reproduced as required:
     Paul Querna (http://paul.querna.org/).
 
 
-Indirect dependency used by Toulmin
+Indirect dependency used by Tangine
 -----------------------------------
 go.yaml.in/yaml/v3 v3.0.6
 https://github.com/yaml/go-yaml
