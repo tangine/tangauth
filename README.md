@@ -1,26 +1,26 @@
 # tangoauth
 
-Authentication and authorization building blocks for Go applications using TANGO. The host loads users and ownership data. The library evaluates the supplied facts.
+TANGO 기반 Go 앱의 인증과 권한 검사를 지원합니다. 호스트가 사용자와 소유권 정보를 불러오면 라이브러리가 그 근거를 평가합니다.
 
-## Document access example
+## 문서 접근 예제
 
-[Access.tango.md](tango/authdemo/Access.tango.md) checks a verified claim before evaluating permission to read a document. The host calls [authz.Init](go/authz/init.go) with a trusted rule before serving requests and handles initialization errors. Each request supplies `claim` and a string `id`. The workflow returns a 401 response for a failed login check and a 403 response for a denied read.
+[Access.tango.md](tango/authdemo/Access.tango.md)는 검증된 클레임을 확인한 뒤 문서 열람 권한을 판단합니다. 요청을 받기 전에 신뢰하는 규칙으로 [authz.Init](go/authz/init.go)을 호출하고 초기화 오류를 처리합니다. 요청마다 `claim`과 문자열 `id`를 전달합니다. 로그인 확인 실패 시 401, 열람 거부 시 403을 반환합니다.
 
-[authz.Check](go/authz/check.go) defaults to denial. Only a full positive verdict without an error grants permission. **Leave `DISABLE_AUTHZ` unset in production.** Setting it to `1` bypasses the authorization check.
+[authz.Check](go/authz/check.go)는 기본적으로 접근을 거부합니다. 오류 없이 완전한 긍정 판정이 나와야 허용합니다. **운영 환경에서는 `DISABLE_AUTHZ`를 설정하지 마세요.** 값이 `1`이면 권한 검사를 건너뜁니다.
 
-| Go package | Responsibility |
+| Go 패키지 | 역할 |
 | --- | --- |
-| [auth](go/auth/) | JWT, cookies and password checks |
-| [authz](go/authz/) | Host policy and ownership checks |
-| [crypto](go/crypto/) | Cryptographic helpers including OTP verification |
-| [mfa](go/mfa/) | Multi-factor authentication checks |
-| [redact](go/redact/) | Masking sensitive values |
+| [auth](go/auth/) | JWT·쿠키·비밀번호 검사 |
+| [authz](go/authz/) | 호스트 정책 및 소유권 확인 |
+| [crypto](go/crypto/) | OTP 검증 등 암호화 관련 도구 |
+| [mfa](go/mfa/) | 다중 요소 인증 검사 |
+| [redact](go/redact/) | 민감한 값 마스킹 |
 
-The demo also uses the policy package from tangobiz and errors from tangostd. The TANGO resolver maps logical imports such as `tangostd/authz` to their Go implementations.
+예제는 tangobiz의 policy와 tangostd의 errors 패키지도 사용합니다. TANGO는 `tangostd/authz` 같은 논리 경로를 해당 Go 구현에 연결합니다.
 
-## Run the Go tests
+## Go 테스트
 
-Use Go 1.27.5 and Git. Start in an empty directory. The [module](go/go.mod) resolves Toulmin through a local replacement, so keep the two repositories side by side.
+Go 1.27.5와 Git을 준비하고 빈 디렉터리에서 시작합니다. [모듈](go/go.mod)이 로컬 경로로 Toulmin을 참조하므로 두 저장소를 나란히 둡니다.
 
 ```sh
 git clone https://github.com/toulminhq/toulmin.git
@@ -29,11 +29,11 @@ cd tangoauth/go
 GOWORK=off go test ./...
 ```
 
-When importing `github.com/toulminhq/tangoauth/go` from another module, include both Go modules in your workspace. Dependency modules' local replacements do not propagate to the importing module.
+다른 모듈에서 `github.com/toulminhq/tangoauth/go`를 가져올 때는 두 Go 모듈을 모두 워크스페이스에 포함하세요. 의존 모듈의 로컬 replace 설정은 상위 모듈에 전파되지 않습니다.
 
-## Check the TANGO examples
+## TANGO 예제 검사
 
-Install the [TANGO CLI](https://github.com/toulminhq/tango) and ensure `tango` is on PATH. Continue from the previous directory. The following commands create a shared workspace in the checkout parent. For an existing workspace, use `go work use` instead of `go work init` and add only missing modules.
+[TANGO CLI](https://github.com/toulminhq/tango)를 설치하고 `tango`를 PATH에 추가합니다. 앞서 사용한 디렉터리에서 아래 명령으로 저장소들의 상위 폴더에 공유 워크스페이스를 만듭니다. 기존 워크스페이스라면 `go work init` 대신 `go work use`로 빠진 모듈만 추가합니다.
 
 ```sh
 cd ../..
@@ -45,10 +45,10 @@ cd tangoauth/go
 GOWORK=auto tango check md ../tango/authdemo
 ```
 
-## Contributors
+## 기여자
 
-[Park Jun Woo](https://github.com/park-jun-woo) leads design and development. [OpenAI Codex](https://github.com/codex) contributed to the implementation and documentation.
+[박준우](https://github.com/park-jun-woo)가 설계와 개발을 이끌고 [OpenAI Codex](https://github.com/codex)가 구현과 문서 작성에 참여했습니다.
 
-## License
+## 라이선스
 
-[MIT](LICENSE). See [NOTICE](NOTICE) for dependency attribution.
+[MIT](LICENSE). 의존성 관련 고지는 [NOTICE](NOTICE)를 참조하세요.
