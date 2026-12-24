@@ -6,17 +6,17 @@ TANGDOWN 기반 Go 앱의 인증과 권한 검사를 지원합니다. 호스트�
 
 ## 문서 접근 예제
 
-[Access.tangdown.md](tangdown/authdemo/Access.tangdown.md)는 검증된 클레임을 확인한 뒤 문서 열람 권한을 판단합니다. 요청을 받기 전에 신뢰하는 규칙으로 [authz.Init](go/authz/init.go)을 호출하고 초기화 오류를 처리합니다. 요청마다 `claim`과 문자열 `id`를 전달합니다. 로그인 확인 실패 시 401, 열람 거부 시 403을 반환합니다.
+[Access.tangdown.md](tangdown/authdemo/Access.tangdown.md)는 검증된 클레임을 확인한 뒤 문서 열람 권한을 판단합니다. 요청을 받기 전에 신뢰하는 규칙으로 [authz.Init](go/pkg/authz/init.go)을 호출하고 초기화 오류를 처리합니다. 요청마다 `claim`과 문자열 `id`를 전달합니다. 로그인 확인 실패 시 401, 열람 거부 시 403을 반환합니다.
 
-[authz.Check](go/authz/check.go)는 기본적으로 접근을 거부합니다. 오류 없이 완전한 긍정 판정이 나와야 허용합니다. **운영 환경에서는 `DISABLE_AUTHZ`를 설정하지 마세요.** 값이 `1`이면 권한 검사를 건너뜁니다.
+[authz.Check](go/pkg/authz/check.go)는 기본적으로 접근을 거부합니다. 오류 없이 완전한 긍정 판정이 나와야 허용합니다. **운영 환경에서는 `DISABLE_AUTHZ`를 설정하지 마세요.** 값이 `1`이면 권한 검사를 건너뜁니다.
 
 | Go 패키지 | 역할 |
 | --- | --- |
-| [auth](go/auth/) | JWT·쿠키·비밀번호 검사 |
-| [authz](go/authz/) | 호스트 정책 및 소유권 확인 |
-| [crypto](go/crypto/) | OTP 검증 등 암호화 관련 도구 |
-| [mfa](go/mfa/) | 다중 요소 인증 검사 |
-| [redact](go/redact/) | 민감한 값 마스킹 |
+| [auth](go/pkg/auth/) | JWT·쿠키·비밀번호 검사 |
+| [authz](go/pkg/authz/) | 호스트 정책 및 소유권 확인 |
+| [crypto](go/pkg/crypto/) | OTP 검증 등 암호화 관련 도구 |
+| [mfa](go/pkg/mfa/) | 다중 요소 인증 검사 |
+| [redact](go/pkg/redact/) | 민감한 값 마스킹 |
 
 예제는 tangbiz의 policy와 tangstd의 errors 패키지도 사용합니다. TANGDOWN는 `tangstd/authz` 같은 논리 경로를 해당 Go 구현에 연결합니다.
 
