@@ -6,7 +6,7 @@ require (
 	github.com/gin-gonic/gin v1.12.0
 	github.com/golang-jwt/jwt/v5 v5.4.0
 	github.com/pquerna/otp v1.5.0
-	github.com/tangine/tangine/go v1.0.1-0.20261221173640-b81eca9f2422
+	github.com/tangine/tangine/go v1.0.2
 	golang.org/x/crypto v0.60.0
 )
 
