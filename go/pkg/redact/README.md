@@ -34,7 +34,7 @@ Go 표준 `log/slog` 핸들러는 `HandlerOptions.ReplaceAttr`에 콜백을 꽂�
 import (
     "log/slog"
     "os"
-    "github.com/tangine/tangauth/go/redact"
+    "github.com/tangine/tangauth/go/pkg/redact"
 )
 
 func initLogger() *slog.Logger {

@@ -3,7 +3,7 @@
 package auth
 
 import (
-	"github.com/tangine/tangauth/go/crypto"
+	"github.com/tangine/tangauth/go/pkg/crypto"
 	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
