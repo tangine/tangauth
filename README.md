@@ -1,6 +1,6 @@
 # tangauth
 
-[![version](https://img.shields.io/badge/version-v1.0.1-blue)](https://github.com/tangine/tangauth/releases)
+[![version](https://img.shields.io/badge/version-v1.0.2-blue)](https://github.com/tangine/tangauth/releases)
 
 TANGDOWN 기반 Go 앱의 인증과 권한 검사를 지원합니다. 호스트가 사용자와 소유권 정보를 불러오면 라이브러리가 그 근거를 평가합니다.
 
